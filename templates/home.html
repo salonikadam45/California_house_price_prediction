@@ -1,55 +1,128 @@
-<!DOCTYPE html>
-<html>
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>ML API</title>
-    <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California House Price Prediction</title>
 
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
 
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b55;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #141e30;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            color: #16834a;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
-    <div class="login">
-        <h1>Boston House Price Prediction</h1>
 
-        <!-- Main Input For Receiving Query to our ML -->
-        <form action="{{ url_for('predict')}}" method="post">
+<div class="container">
 
-            <input type="text" name="MedInc" placeholder="Median Income" required="required" /><br>
+    <h1>California House Price Prediction</h1>
 
-            <input type="text" name="HouseAge" placeholder="Median House Age" required="required" /><br>
+    <p>Enter the housing details to predict the house value.</p>
 
-            <input type="text" name="AveRooms" placeholder="Average Rooms" required="required" /><br>
+    <form action="{{ url_for('predict') }}" method="POST">
 
-            <input type="text" name="AveBedrms" placeholder="Average Bedrooms" required="required" /><br>
+        <label>Median Income (MedInc)</label>
+        <input type="number" step="any" name="MedInc"
+               placeholder="Enter median income" required>
 
-            <input type="text" name="Population" placeholder="Population" required="required" /><br>
+        <label>Median House Age (HouseAge)</label>
+        <input type="number" step="any" name="HouseAge"
+               placeholder="Enter house age" required>
 
-            <input type="text" name="AveOccup" placeholder="Average Occupancy" required="required" /><br>
+        <label>Average Rooms (AveRooms)</label>
+        <input type="number" step="any" name="AveRooms"
+               placeholder="Enter average rooms" required>
 
-            <input type="text" name="Latitude" placeholder="Latitude" required="required" /><br>
+        <label>Average Bedrooms (AveBedrms)</label>
+        <input type="number" step="any" name="AveBedrms"
+               placeholder="Enter average bedrooms" required>
 
-            <input type="text" name="Longitude" placeholder="Longitude" required="required" /><br>
+        <label>Population</label>
+        <input type="number" step="any" name="Population"
+               placeholder="Enter population" required>
 
-            <button type="submit">Predict House Price</button>
+        <label>Average Occupancy (AveOccup)</label>
+        <input type="number" step="any" name="AveOccup"
+               placeholder="Enter average occupancy" required>
 
+        <label>Latitude</label>
+        <input type="number" step="any" name="Latitude"
+               placeholder="Enter latitude" required>
 
+        <label>Longitude</label>
+        <input type="number" step="any" name="Longitude"
+               placeholder="Enter longitude" required>
 
+        <button type="submit">Predict House Price</button>
 
-            <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
-        </form>
+    </form>
 
-        <br>
-        <br>
-
-
+    <div class="result">
+        {{ prediction_text }}
     </div>
-    {{prediction_text}}
+
+</div>
 
 </body>
-
 </html>
