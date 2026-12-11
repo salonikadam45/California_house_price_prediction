@@ -15,3 +15,20 @@ Create a new environment for project
 ```
 conda create -p venv python==3.7 -y
 ```
+
+Check working of model using Postman
+```
+POST:http://127.0.0.1:5000/predict_api
+{
+    "data":{
+        "MedInc":8.784,
+        "HouseAge":32,
+        "AveRooms":4.987,
+        "AveBedrms":2.091,
+        "Population":3200,
+        "AveOccup":3.043,
+        "Latitude":37.85,
+        "Longitude":-122.24
+    }
+}
+```
