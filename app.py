@@ -1,4 +1,3 @@
-
 import pickle
 
 import numpy as np
@@ -40,15 +39,13 @@ def predict_api():
 def predict():
     data = [float(x) for x in request.form.values()]
 
-    final_input = scalar.transform(
-        np.array(data).reshape(1, -1)
-    )
+    final_input = scalar.transform(np.array(data).reshape(1, -1))
 
     output = regmodel.predict(final_input)[0]
+    price = output * 100000
 
     return render_template(
-        "home.html",
-        prediction_text=f"The House price prediction is {output}"
+        "home.html", prediction_text=f"Predicted House Value: ${price:,.2f}"
     )
 
 
